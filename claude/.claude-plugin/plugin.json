@@ -1,14 +1,15 @@
 {
   "name": "sodatsu-mitsumori",
-  "version": "0.1.4",
-  "description": "Claude Codeから育つ見積に接続し、見積書・請求書・納品書・発注書を作成できます。保存済みの書類を検索し、PDFや共有URLも取得できます。",
+  "version": "0.1.5",
+  "description": "育つ見積の見積書・請求書などを作成・編集・削除し、PDFの取得や、外部向け共有URLの発行・無効化ができます。",
   "author": {
-    "name": "株式会社ガミ",
+    "name": "Gami, Inc.",
     "email": "customer@sodatsu-mitsumori.net",
     "url": "https://sodatsu-mitsumori.net/aboutus/"
   },
   "homepage": "https://sodatsu-mitsumori.net/features/external-ai-mcp/",
   "repository": "https://github.com/gamips/sodatsu-mitsumori-plugins",
   "license": "MIT",
+  "privacyPolicyUrl": "https://sodatsu-mitsumori.net/privacy/",
   "displayName": "育つ見積"
 }
