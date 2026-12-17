@@ -17,4 +17,4 @@ Guide workflow: `setup`
 2. 更新後はget_settingsで読み戻して反映を確認する。
 3. 未指定の値やロゴ・印影など読み取れない項目はnullのまま再送せず、既存の値を消さない。
 
-MCP tools: `get_settings`, `update_settings`
+MCP tools: `get_settings`, `update_settings`, `get_forwarded_mail`, `manage_forwarded_mail`, `review_forwarded_mail`
