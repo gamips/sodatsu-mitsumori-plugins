@@ -1,6 +1,6 @@
 ---
 name: sodatsu-price-list
-description: "過去の見積から品目マスタを生成・更新し、AI生成分を作り直す。個別の確認・登録・編集・削除と選択取込にも対応する。"
+description: "品目の確認・登録・編集・削除、過去の見積からの更新・全件置換、選択取込、品目とグループの全件削除を行う。"
 ---
 
 # 単価表管理
@@ -13,18 +13,19 @@ description: "過去の見積から品目マスタを生成・更新し、AI生�
 
 Guide workflow: `priceList`
 
-1. 過去の見積から品目マスタを生成する依頼では、recommend_quote_item_generationでおすすめと理由を確認する。本人の指定を優先し、指定なしはupdate。rebuildは本人が明示した場合だけ全期間のAI生成分を作り直す。
-2. preview_quote_item_generationにrunIdとmodeを渡す。更新だけ発行日のfrom、toを指定できる。nextCursorがあれば同じrunIdとcursorだけで全ページを取得し、見積全文や品目一覧は別途取得しない。
-3. 接続先AIが既存の分類を参考に、全ページで表記をそろえる。型番・仕様・作業範囲やconditionIdの違いは区別する。見出しと利用状況を見て、1回でも再利用できればuse、繰り返しでも案件固有や調整値引きならskip、曖昧ならholdとする。単価や税率は推測しない。
+1. 過去の見積から品目マスタを生成する依頼ではrecommend_quote_item_generationでrunIdを取得する。通常はupdateで不足分だけ追加する。重複件数は参考値。作り直しは本人が全件置換を明示した場合だけ行う。
+2. preview_quote_item_generationにrunIdとmodeを渡す。updateは発行日のfrom、toを指定できる。rebuild開始時はreplaceAll=trueも必須。nextCursorがあれば同じrunIdとcursorだけで続きを取得し、見積全文や品目一覧は別途取得しない。
+3. 更新は既存の分類に合わせる。作り直しは全期間の見積だけから品目と分類を決め、既存の品目・分類・単価や旧出典を引き継がない。全ページで表記をそろえ、型番・仕様・作業範囲やconditionIdの違いを区別する。1回でも再利用できればuse、繰り返しでも案件固有や調整値引きはskip、曖昧ならholdとする。単価は推測しない。needsTaxRateがtrueの品目をuseにする場合だけtaxRateを指定する。原則10とし、明細や見出しに根拠があれば軽減税率8_reduced、8、非課税0を選ぶ。
 4. plan_quote_item_generationにrunIdと1ページ分のdecisionsを取得順に渡す。全候補にcandidateId、decision、description、group、reasonを指定し、候補0件なら空配列を送る。statusがreadyになるまで反映しない。
-5. 更新は登録まで依頼された場合だけ確定する。作り直しは変更件数、統合先、削除対象と理由、残す品目を示し、本人の了承後に確定する。提案だけの依頼では確定しない。
-6. confirm_quote_item_generationにrunId、確認したversion、confirmed=trueを渡す。応答不明時は同じ内容で再送する。古い案は反映せず、変わった差分を再確認する。個別登録・削除で代用しない。完了時はグループ別の結果と見送り・保留の理由を伝える。
+5. 更新は登録まで依頼された場合だけ確定する。作り直しは手入力・CSVを含む全品目とグループが消えること、replacementの新旧件数、生成案を示し、本人の了承後に確定する。提案だけの依頼、件数のない旧方式の案、作り直し後0件の場合は確定しない。
+6. confirm_quote_item_generationにrunId、確認したversion、confirmed=trueを渡し、作り直しではreplaceAll=trueも渡す。応答不明時は同じ内容で再送する。古い案は反映せず、新しい案を再確認する。全件削除や個別操作で代用しない。完了時はグループ別の結果と見送り・保留の理由を伝える。
 7. 本人が選んで取り込む場合だけ、preview_quote_item_importで指定期間を照合する。見積全文や品目一覧は別途取得しない。completeは書類の走査完了を表す。nextCursorがあれば同じimportIdとcursorで続ける。中断時は処理済みの範囲を伝える。
 8. 候補の名称・グループを整理し、出典と既存品目との差を示す。blockedを除き、reviewは個別に確認する。本人の了承後、commit_quote_item_importにimportId、confirmed=true、選択済みのcandidateIdと変更点をitemsで最大50件ずつ渡し、結果を伝える。応答不明なら同じ内容を再送する。
 9. 通常の閲覧や個別登録ではlist_price_list_itemsで名称、単位、単価、税区分を確認する。候補検索はqueryを指定し、queryMayBeIncomplete=trueなら検索条件を絞る。全件取得はqueryを省略し、同じgroupでnextCursorがnullになるまでページをたどる。CSV入出力は「マスタ管理」の「品目マスタ」で行う。
 10. 今後も使う新しい品目の保存希望が不明なら確認する。個別に依頼された項目のみupsert_price_list_itemで登録・更新する。更新時は既存のitemIdを渡す。見積の保存や閲覧で品目を登録しない。
 11. 通常品目は lineItemMode=standard、原価・利益率タイプは lineItemMode=cost_profit または pricingDefaults を指定する。
 12. 既存品目の更新は未指定値を保持し、明示したnullはクリアする。利益率だけの編集では既存原価から売価を再計算し、売価または原価の編集では利益率を再計算する。
-13. delete_price_list_itemは削除対象を明確にしたうえで実行し、依頼にない項目は変更しない。
+13. 個別削除はdelete_price_list_itemに対象のitemIdと確認フレーズを指定する。全件削除のために個別削除を繰り返さない。
+14. マスタを空にする依頼ではpreview_price_list_clearを使う。手入力・CSVを含む全品目数とグループ数、元の書類は残り削除は元に戻せないことを示す。全件削除に本人が明示的に同意した場合だけconfirm_price_list_clearに同じversionとconfirmed=trueを渡す。版が変わったら件数を再確認し、新しい版では改めて同意を得る。作り直しや生成結果0件を理由にこの操作を行わない。
 
-MCP tools: `list_price_list_items`, `recommend_quote_item_generation`, `preview_quote_item_generation`, `plan_quote_item_generation`, `confirm_quote_item_generation`, `preview_quote_item_import`, `commit_quote_item_import`, `upsert_price_list_item`, `delete_price_list_item`
+MCP tools: `list_price_list_items`, `recommend_quote_item_generation`, `preview_quote_item_generation`, `plan_quote_item_generation`, `confirm_quote_item_generation`, `preview_quote_item_import`, `commit_quote_item_import`, `upsert_price_list_item`, `delete_price_list_item`, `preview_price_list_clear`, `confirm_price_list_clear`

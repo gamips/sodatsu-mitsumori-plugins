@@ -2,6 +2,8 @@
 
 育つ見積（Sodatsu Mitsumori）のRemote MCPを接続するプラグインです。見積書・請求書などの作成・編集、PDFや共有URLの取得、取引先・品目マスターや設定の操作に対応しています。
 
+品目マスターを過去の見積だけで全件置換する場合や、品目とグループを全件削除する場合は、利用者本人の明示的な確認が必要です。
+
 Install this plugin in your AI client to use the included skills with Sodatsu Mitsumori. Connect to `https://app.sodatsu-mitsumori.net/api/mcp` and complete OAuth authentication. If you already have a connection to this endpoint, reuse it to avoid duplicate connections. After installation, check that your AI client recognizes the plugin and its skills. Requests use your connected AI client for model inference. The plugin package connects to the existing service; it does not include the private MCP server.
 
 ## 利用条件
