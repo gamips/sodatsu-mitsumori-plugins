@@ -53,6 +53,8 @@ Antigravity向けパッケージは `agy plugin validate --strict` を通過し�
 
 育つ見積の利用条件と設定方法は、[MCPの使い方](https://sodatsu-mitsumori.net/features/external-ai-mcp/)を確認してください。導入後はプラグインとスキルが認識されることを実際のクライアントで確認してください。
 
+[架空の案件で見積書を作成し、共有URLを作らずPDFを取得する依頼例を見る](examples/quote-pdf-request.ja.md)
+
 接続設定、スキル、メタデータ、文書はMITライセンスです。製品名とロゴは対象外です。非公開サーバーのソースコードは含まず、本ライセンスの対象にも含めません。詳細は [LICENSE](LICENSE) と [NOTICE](NOTICE) を参照してください。
 
 このリポジトリの公開は、各社の公式ディレクトリへの掲載を示すものではありません。
