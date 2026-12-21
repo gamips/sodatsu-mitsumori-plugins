@@ -6,7 +6,7 @@
   "description": "育つ見積の見積書・請求書などを作成・編集・削除し、PDFの取得や、外部向け共有URLの発行ができます。",
   "plugins": [
     {
-      "name": "sodatsu-mitsumori",
+      "name": "sodatsu-mitsumori-code",
       "source": "./claude"
     }
   ]
