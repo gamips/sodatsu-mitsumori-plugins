@@ -1,6 +1,6 @@
 {
   "name": "sodatsu-mitsumori-code",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "育つ見積の見積書・請求書などを作成・編集・削除し、PDFの取得や、外部向け共有URLの発行ができます。",
   "author": {
     "name": "Gami, Inc.",
