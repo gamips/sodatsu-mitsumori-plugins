@@ -1,6 +1,6 @@
 {
   "name": "sodatsu-mitsumori-code",
-  "version": "0.1.13",
+  "version": "0.1.14",
   "description": "育つ見積の見積書・請求書などを作成・編集・削除し、PDFの取得や、外部向け共有URLの発行ができます。",
   "author": {
     "name": "Gami, Inc.",
@@ -11,5 +11,5 @@
   "repository": "https://github.com/gamips/sodatsu-mitsumori-plugins",
   "license": "MIT",
   "privacyPolicyUrl": "https://sodatsu-mitsumori.net/privacy/",
-  "displayName": "Sodatsu Mitsumori Code"
+  "displayName": "育つ見積"
 }
