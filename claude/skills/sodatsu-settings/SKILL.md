@@ -13,8 +13,9 @@ description: "既存設定を確認し、指示された項目だけ更新する
 
 Guide workflow: `setup`
 
-1. get_settingsで既存値を確認してから、指示された項目のみupdate_settingsで更新する。
-2. 更新後はget_settingsで読み戻して反映を確認する。
-3. 未指定の値やロゴ・印影など読み取れない項目はnullのまま再送せず、既存の値を消さない。
+1. メール自動転送を依頼されたら、tools/listにあるget_forwarded_mailで状況を確認する。転送先の発行や停止は、本人が依頼し、manage_forwarded_mailが使えるときだけ実行する。メール側の転送設定と確認は本人が行う。
+2. get_settingsで既存値を確認してから、指示された項目のみupdate_settingsで更新する。
+3. 更新後はget_settingsで読み戻して反映を確認する。
+4. 未指定の値やロゴ・印影など読み取れない項目はnullのまま再送せず、既存の値を消さない。
 
 MCP tools: `get_settings`, `update_settings`, `get_forwarded_mail`, `manage_forwarded_mail`, `review_forwarded_mail`

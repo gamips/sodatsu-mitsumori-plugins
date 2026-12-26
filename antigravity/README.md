@@ -4,6 +4,8 @@
 
 品目マスターを過去の見積だけで全件置換する場合や、品目とグループを全件削除する場合は、利用者本人の明示的な確認が必要です。
 
+メール転送に対応した接続では、転送された見積依頼を確認し、保存するか見送るかを指示できます。メールサービス側の転送設定と確認はご自身で行ってください。
+
 Install this plugin in your AI client to use the included skills with Sodatsu Mitsumori. Connect to `https://app.sodatsu-mitsumori.net/api/mcp` and complete OAuth authentication. If you already have a connection to this endpoint, reuse it to avoid duplicate connections. After installation, check that your AI client recognizes the plugin and its skills. Requests use your connected AI client for model inference. The plugin package connects to the existing service; it does not include the private MCP server.
 
 ## 利用条件
